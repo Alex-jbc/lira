@@ -39,7 +39,16 @@ pub async fn fetch(track: &Track) -> Result<String, String> {
 async fn request(session: &soup::Session, url: &str) -> Result<(u32, glib::Bytes), String> {
     let message = soup::Message::new("GET", url).map_err(|err| err.to_string())?;
     if let Some(headers) = message.request_headers() {
-        headers.append("User-Agent", "Lira/0.1 (https://github.com/xsouls/lira)");
+        headers.append(
+            "User-Agent",
+            concat!(
+                "Lira/",
+                env!("CARGO_PKG_VERSION"),
+                " (",
+                env!("CARGO_PKG_REPOSITORY"),
+                ")"
+            ),
+        );
         headers.append("Accept", "application/json");
     }
     let bytes = session

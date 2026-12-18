@@ -6,7 +6,7 @@ rust-version = "1.92"
 license = "GPL-3.0-or-later"
 authors = ["x-souls"]
 description = "Reproductor de música minimalista para Linux y Windows"
-repository = "https://github.com/xsouls/lira"
+repository = "https://github.com/Alex-jbc/lira"
 
 [lib]
 name = "lira"
