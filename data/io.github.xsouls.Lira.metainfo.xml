@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.xsouls.Lira</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Lira</name>
+  <summary>Reproductor de música minimalista para Linux</summary>
+  <summary xml:lang="en">Minimalist music player for Linux</summary>
+  <description>
+    <p>
+      Lira reproduce música local (MP3, WAV, FLAC, Ogg y MP4 con audio AAC) con
+      una interfaz sencilla basada en GTK4 y libadwaita, y se integra con el
+      escritorio mediante MPRIS.
+    </p>
+    <p>
+      Incluye biblioteca local con escaneo automático, cola de reproducción,
+      favoritos, aleatorio, repetición, letras sincronizadas en formato LRC,
+      búsqueda en LRCLIB, color de acento derivado de la portada y modo zen en
+      ventana compacta o pantalla completa.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.xsouls.Lira.desktop</launchable>
+  <url type="homepage">https://github.com/xsouls/lira</url>
+  <developer id="io.github.xsouls">
+    <name>x-souls</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-10-21">
+      <description>
+        <p>Primera versión funcional: biblioteca local, cola, letras, MPRIS y modo zen.</p>
+      </description>
+    </release>
+  </releases>
+</component>

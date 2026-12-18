@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Lira
+Comment=Reproductor de música minimalista
+Comment[en]=Minimalist music player
+Exec=lira
+Icon=io.github.xsouls.Lira
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;audio;player;música;reproductor;
+StartupNotify=true

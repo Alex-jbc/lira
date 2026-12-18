@@ -1,0 +1,106 @@
+name: Lira
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_PROFILE_TEST_DEBUG: 0
+
+jobs:
+  fedora:
+    runs-on: ubuntu-latest
+    container: fedora:44
+    steps:
+      - run: |
+          dnf install -y git tar gzip cargo gcc gcc-c++ pkgconf-pkg-config gtk4-devel \
+            libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel \
+            sqlite-devel libsoup3-devel
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: |
+          set -eu
+          cargo build --release --locked
+          install -Dm755 target/release/lira dist/usr/bin/lira
+          install -Dm644 data/io.github.xsouls.Lira.desktop dist/usr/share/applications/io.github.xsouls.Lira.desktop
+          install -Dm644 data/io.github.xsouls.Lira.svg dist/usr/share/icons/hicolor/scalable/apps/io.github.xsouls.Lira.svg
+          install -Dm644 data/io.github.xsouls.Lira.metainfo.xml dist/usr/share/metainfo/io.github.xsouls.Lira.metainfo.xml
+          install -Dm644 LICENSE dist/usr/share/licenses/lira/LICENSE
+          tar -czf lira-fedora44-x86_64.tar.gz -C dist usr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lira-fedora44-x86_64
+          path: lira-fedora44-x86_64.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-rust
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-sqlite
+            mingw-w64-ucrt-x86_64-libsoup3
+            mingw-w64-ucrt-x86_64-glib-networking
+            mingw-w64-ucrt-x86_64-gst-plugins-good
+            mingw-w64-ucrt-x86_64-gst-plugins-bad
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: cygpath -w "$MINGW_PREFIX/bin" >> "$GITHUB_PATH"
+      - shell: pwsh
+        run: ./scripts/package-windows.ps1
+      - name: Verificar el arranque sin MSYS2 en PATH
+        shell: pwsh
+        run: ./scripts/test-windows.ps1
+      - name: Comprobar el widget flotante
+        shell: pwsh
+        run: ./scripts/test-windows.ps1 -Widget
+      - shell: pwsh
+        run: Compress-Archive -Path target/lira-windows-x86_64/* -DestinationPath lira-windows-x86_64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lira-windows-x86_64
+          path: lira-windows-x86_64.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [fedora, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Publicar los dos paquetes y sus sumas SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+          test "$GITHUB_REF_NAME" = "v$version"
+          cd packages
+          sha256sum lira-windows-x86_64.zip lira-fedora44-x86_64.tar.gz > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Lira $version" \
+            --notes-file ../docs/RELEASE.md \
+            lira-windows-x86_64.zip lira-fedora44-x86_64.tar.gz SHA256SUMS.txt

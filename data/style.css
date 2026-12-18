@@ -1,0 +1,338 @@
+/* Hoja de estilos de Lira.
+ *
+ * Usa exclusivamente colores con nombre de libadwaita (@window_fg_color,
+ * @window_bg_color, @accent_color, @error_color) para que el tema claro,
+ * oscuro y el contraste del sistema se respeten sin duplicar paletas.
+ */
+
+.player-bar {
+  background-color: alpha(@window_fg_color, 0.05);
+  border-radius: 22px;
+  padding: 8px 16px 10px 16px;
+}
+
+.panel {
+  background-color: alpha(@window_fg_color, 0.045);
+  border-radius: 26px;
+  padding: 16px;
+}
+
+.caption {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.dim {
+  opacity: 0.58;
+}
+
+.small {
+  font-size: 11px;
+}
+
+.title-xl {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.title-md {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cover {
+  border-radius: 400px;
+  background-color: alpha(@window_fg_color, 0.06);
+}
+
+.cover picture {
+  border-radius: 400px;
+}
+
+.mini-cover {
+  border-radius: 12px;
+  background-color: alpha(@window_fg_color, 0.07);
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.mini-cover picture {
+  border-radius: 12px;
+}
+
+.cover-cell {
+  border-radius: 10px;
+  background-color: alpha(@window_fg_color, 0.07);
+}
+
+.cover-cell picture {
+  border-radius: 10px;
+}
+
+.zen {
+  background-color: @window_bg_color;
+}
+
+/* Ventana zen y modo widget: sin decoración, con tarjeta translúcida. */
+window.glass,
+window.widget-window {
+  background-color: transparent;
+}
+
+.zen.translucent-card {
+  background-color: alpha(@window_bg_color, 0.82);
+  border-radius: 24px;
+  box-shadow: 0 14px 44px alpha(black, 0.34);
+}
+
+.widget-card {
+  background-color: alpha(@window_bg_color, 0.86);
+  border-radius: 18px;
+  border: 1px solid alpha(@window_fg_color, 0.10);
+  padding: 0 10px;
+  box-shadow: 0 10px 28px alpha(black, 0.32);
+}
+
+.widget-card.solid {
+  background-color: @window_bg_color;
+}
+
+.widget-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.widget-artist {
+  font-size: 11px;
+}
+
+.widget-card .seek {
+  min-height: 10px;
+  padding: 0;
+}
+
+.widget-card .seek trough {
+  min-height: 3px;
+}
+
+.widget-card .seek slider {
+  min-width: 4px;
+  min-height: 4px;
+  margin: 0;
+  /* El tirador solo aparece al pasar el cursor; en reposo basta la línea. */
+  opacity: 0;
+}
+
+.widget-card .seek:hover slider,
+.widget-card .seek:focus slider {
+  opacity: 1;
+}
+
+.widget-exit {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border-radius: 7px;
+}
+
+.widget-exit image {
+  -gtk-icon-size: 13px;
+}
+
+.widget-control {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 9px;
+}
+
+.widget-control image {
+  -gtk-icon-size: 15px;
+}
+
+.widget-play {
+  background-color: @accent_color;
+  color: @accent_fg_color;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 11px;
+  padding: 0;
+}
+
+.widget-play:hover {
+  background-color: alpha(@accent_color, 0.86);
+}
+
+.widget-play image {
+  -gtk-icon-size: 16px;
+}
+
+.widget-cover {
+  border-radius: 50%;
+}
+
+.zen-cover {
+  border-radius: 50%;
+  box-shadow: 0 10px 40px alpha(black, 0.22);
+}
+
+.zen-title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.zen-play {
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 20px;
+}
+
+.zen-play image {
+  -gtk-icon-size: 26px;
+}
+
+.zen-control {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.play-button {
+  background-color: @window_fg_color;
+  color: @window_bg_color;
+  border-radius: 14px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+}
+
+.play-button:hover {
+  background-color: alpha(@window_fg_color, 0.86);
+}
+
+.play-button image {
+  -gtk-icon-size: 20px;
+}
+
+/* Barra de progreso: fina en reposo, con tirador al pasar el cursor. */
+.seek trough {
+  min-height: 4px;
+  border-radius: 2px;
+  background-color: alpha(@window_fg_color, 0.14);
+}
+
+.seek highlight {
+  background-color: @window_fg_color;
+  border-radius: 2px;
+}
+
+.seek slider {
+  border-radius: 50%;
+  background-color: @window_fg_color;
+  opacity: 0;
+}
+
+.seek:hover slider,
+.seek:focus slider {
+  opacity: 1;
+}
+
+.queue-row {
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+
+.queue-row.current {
+  background-color: alpha(@window_fg_color, 0.07);
+}
+
+.error-banner {
+  background-color: alpha(@error_color, 0.14);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lyrics-line {
+  font-size: 15px;
+  opacity: 0.52;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.lyrics-line.active {
+  opacity: 1;
+  color: @accent_color;
+  font-weight: 700;
+  /* La línea en curso es algo mayor para que se distinga sin cambiar de color. */
+  font-size: 17px;
+}
+
+/* Letras a pantalla completa, al estilo de los reproductores de música:
+   líneas grandes y centradas, con la activa en primer plano. */
+.zen-lyrics .lyrics-line {
+  font-size: 24px;
+  font-weight: 600;
+  opacity: 0.30;
+  padding: 6px 0;
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+.zen-lyrics .lyrics-line.active {
+  font-size: 36px;
+  font-weight: 800;
+  opacity: 1;
+  /* Blanco de primer plano, como en los reproductores: el acento en texto
+     grande sobre fondo oscuro se queda corto de contraste. */
+  color: @window_fg_color;
+}
+
+.zen-lyrics-status {
+  font-size: 16px;
+}
+
+.zen-cover-small {
+  border-radius: 50%;
+}
+
+.zen-bar-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.zen-seek trough {
+  min-height: 3px;
+  border-radius: 2px;
+}
+
+.lyrics-scroller {
+  border-radius: 14px;
+}
+
+.sort-dropdown {
+  min-width: 108px;
+}
+
+.tab-button {
+  border-radius: 10px;
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: none;
+  opacity: 0.62;
+}
+
+.tab-button:hover {
+  opacity: 0.85;
+}
+
+.tab-button:checked {
+  background-color: alpha(@window_fg_color, 0.09);
+  opacity: 1;
+}
